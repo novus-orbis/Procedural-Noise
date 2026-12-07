@@ -1,0 +1,44 @@
+#include <omp.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#include "noise.h"
+
+#define TEXTURE_WIDTH 4096
+#define TEXTURE_HEIGHT 4096
+
+int main() {
+    unsigned char* texture_data = malloc(TEXTURE_WIDTH * TEXTURE_HEIGHT);
+    if (texture_data == NULL) {
+        return 1;
+    }
+
+    clock_t start_time = clock();
+
+    #pragma omp parallel for simd
+    for (int y = 0; y < TEXTURE_HEIGHT; ++y) {
+        #pragma omp simd
+        for (int x = 0; x < TEXTURE_WIDTH; ++x) {
+            FVec2 uv = {(float)x / TEXTURE_WIDTH * 25.0F, (float)y / TEXTURE_HEIGHT * 25.0F};
+            float noise = perlin2((FVec2){uv.x, uv.y});
+            texture_data[x + y * TEXTURE_WIDTH] = noise * 127.5 + 127.5;
+        }
+    }
+
+    clock_t end_time = clock();
+
+    printf("time: %.*gs\n", DBL_DIG, (double)(end_time - start_time) / CLOCKS_PER_SEC);
+
+    FILE* texture_file = fopen("texture.pgm", "wb");
+    if (texture_file == NULL) {
+        return 1;
+    }
+
+    fprintf(texture_file, "P5\n%d %d\n255\n", TEXTURE_WIDTH, TEXTURE_HEIGHT);
+
+    fwrite(texture_data, 1, TEXTURE_WIDTH * TEXTURE_HEIGHT, texture_file);
+
+    fclose(texture_file);
+    free(texture_data);
+}
