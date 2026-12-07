@@ -1,0 +1,10 @@
+BasedOnStyle: LLVM
+Language: C
+ColumnLimit: 120
+IndentWidth: 4
+UseTab: Never
+IndentPPDirectives: BeforeHash
+AlignArrayOfStructures: Right
+DerivePointerAlignment: false
+PointerAlignment: Left
+AllowShortFunctionsOnASingleLine: None
