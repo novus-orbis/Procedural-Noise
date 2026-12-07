@@ -14,16 +14,16 @@ target_include_directories(ProceduralNoise INTERFACE
 include(CTest)
 
 if(BUILD_TESTING)
-    add_executable(noise_image_tests tests/tests.c)
-    target_link_libraries(noise_image_tests PRIVATE ProceduralNoise)
+    add_executable(NoiseImageTests tests/tests.c)
+    target_link_libraries(NoiseImageTests PRIVATE ProceduralNoise)
 
     if(NOT MSVC)
-        target_link_libraries(noise_image_tests PRIVATE m)
+        target_link_libraries(NoiseImageTests PRIVATE m)
     endif()
 
     file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/noise_images")
     add_test(
-        NAME generate_2d_noise_images
-        COMMAND noise_image_tests "${CMAKE_CURRENT_BINARY_DIR}/noise_images"
+        NAME NoiseImageTests
+        COMMAND NoiseImageTests "${CMAKE_CURRENT_BINARY_DIR}/noise_images"
     )
 endif()
