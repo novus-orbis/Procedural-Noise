@@ -9,7 +9,8 @@ Each noise has 2D, 3D, and 4D versions.
     - Simplex Noise
     - Worley Noise
       - With Euclidean, squared Euclidean, taxicab, and Chebyshev metrics
-      - Result includes the distance to a feature point, the ID of a cell, and the position of a feature point
+      - Results include both the closest and second closest feature point (F1 and F2)
+      - F1 and F2 include the distance to the feature point, the ID of the cell, and the position of the feature point
 - Fractal Noise
     - fBm (Fractional Brownian Motion)
     - Turblent Noise
