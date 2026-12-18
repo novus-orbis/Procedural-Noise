@@ -27,7 +27,7 @@ Each noise has 2D, 3D, and 4D versions.
 int main() {
     FVec3 point = {3.5123F, 1.421F, -2.0423F};
 
-    float simplex = fbm2(point, 5, 2.0F, 0.5F, simplex2);
+    float simplex = fbm3(point, 5, 2.0F, 0.5F, simplex2);
     printf("Simplex fBm: %.*g\n", FLT_DIG, simplex);
 
     WorleyResult3 worley = worley3(point, 1.0F, METRIC_EUCLIDEAN);
