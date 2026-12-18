@@ -37,6 +37,12 @@ int main() {
     printf("Perlin: %.*g\n", FLT_DIG, perlin);
 }
 ```
+### Expected Output
+```
+Simplex fBm: -0.0983722
+Worley F2 distance: 0.596725
+Perlin: -0.239871
+```
 
 # Texture Examples
 ### Perlin Noise
