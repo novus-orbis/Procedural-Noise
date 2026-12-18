@@ -4,19 +4,39 @@ Each noise has 2D, 3D, and 4D versions.
 
 # Noise Functions
 - Main Algorithms
-  - Value Noise
-  - Perlin Noise
-  - Simplex Noise
-  - Worley Noise
-    - With Euclidean, squared Euclidean, taxicab, and Chebyshev metrics
-    - Result includes the distance to a feature point, the ID of a cell, and the position of a feature point
+    - Value Noise
+    - Perlin Noise
+    - Simplex Noise
+    - Worley Noise
+      - With Euclidean, squared Euclidean, taxicab, and Chebyshev metrics
+      - Result includes the distance to a feature point, the ID of a cell, and the position of a feature point
 - Fractal Noise
-  - fBm (Fractional Brownian Motion)
-  - Turblent Noise
-  - Hetero Terrain
-  - Hybrid Multifractal
-  - Ridged Multifractal
- 
+    - fBm (Fractional Brownian Motion)
+    - Turblent Noise
+    - Hetero Terrain
+    - Hybrid Multifractal
+    - Ridged Multifractal
+
+# Example Code
+```C
+#include <float.h>
+#include <noise.h>
+#include <stdio.h>
+
+int main() {
+    FVec3 point = {3.5123F, 1.421F, -2.0423F};
+
+    float simplex = fbm2(point, 5, 2.0F, 0.5F, simplex2);
+    printf("Simplex fBm: %.*g\n", FLT_DIG, simplex);
+
+    WorleyResult3 worley = worley3(point, 1.0F, METRIC_EUCLIDEAN);
+    printf("Worley F2 distance: %.*g\n", FLT_DIG, worley.f2.dist);
+
+    float perlin = perlin3(point);
+    printf("Perlin: %.*g\n", FLT_DIG, perlin);
+}
+```
+
 # Texture Examples
 ### Perlin Noise
 ![Perlin Noise](example%20noise%20textures/perlin2.png)
