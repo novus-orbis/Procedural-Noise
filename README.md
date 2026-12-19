@@ -1,7 +1,7 @@
 # Procedural Noise
 A header only implementation of various procedural noise algorithms commonly used in computer graphics.
-Each noise has 2D, 3D, and 4D versions. Noise functions that require gradients use unit vectors that are pregenerated.
-The pregenerated vectors are distributed across the unit circle, unit sphere, and unit hypersphere, respectively, for 2D, 3D, and 4D.
+Each noise has 2D, 3D, and 4D versions. Noise functions that require gradients use unit vectors that are randomly pregenerated.
+The pregenerated vectors are distributed across the unit circle, unit sphere, and unit hypersphere for 2D, 3D, and 4D, respectively.
 
 # Noise Functions
 - Main Algorithms
