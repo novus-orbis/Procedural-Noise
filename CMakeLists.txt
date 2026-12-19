@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(ProceduralNoise C)
+project(ProceduralNoise LANGUAGES C)
 
 add_library(ProceduralNoise INTERFACE include/noise.h)
 
@@ -14,16 +14,16 @@ target_include_directories(ProceduralNoise INTERFACE
 include(CTest)
 
 if(BUILD_TESTING)
-    add_executable(NoiseImageTests tests/tests.c)
-    target_link_libraries(NoiseImageTests PRIVATE ProceduralNoise)
+    add_executable(noise_texture_tests tests/tests.c)
+    target_link_libraries(noise_texture_tests PRIVATE ProceduralNoise)
 
     if(NOT MSVC)
-        target_link_libraries(NoiseImageTests PRIVATE m)
+        target_link_libraries(noise_texture_tests PRIVATE m)
     endif()
 
-    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/noise_images")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/noise_textures")
     add_test(
-        NAME NoiseImageTests
-        COMMAND NoiseImageTests "${CMAKE_CURRENT_BINARY_DIR}/noise_images"
+        NAME NoiseTextureTests
+        COMMAND noise_texture_tests "${CMAKE_CURRENT_BINARY_DIR}/noise_textures"
     )
 endif()
